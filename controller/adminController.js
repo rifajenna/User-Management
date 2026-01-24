@@ -52,6 +52,12 @@ export const loginVerification = async (req, res) => {
       });
     }
 
+    req.session.admin = {
+      email,
+      name: admin.name,
+    };
+
+    console.log(req.session.admin);
     return res.status(200).json({
       success: true,
       message: "Logged in successfully",
