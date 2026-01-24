@@ -1,87 +1,156 @@
+/* ===== Modern Premium Admin Login ===== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 body {
-  height: 100vh;
-  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1f2933, #0f172a);
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
 
+/* Glass card */
 .login-container {
-  background: #fff;
-  padding: 30px;
-  width: 350px;
-  border-radius: 8px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  width: 420px;
+  padding: 2.8rem 2.4rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  animation: floatIn 0.8s ease;
 }
 
+/* Title */
 .login-container h2 {
   text-align: center;
-  margin-bottom: 20px;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 2rem;
+  color: #f8fafc;
 }
 
+/* Input group */
 .input-group {
-  margin-bottom: 15px;
+  margin-bottom: 1.6rem;
 }
 
 .input-group label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cbd5f5;
+  margin-bottom: 0.4rem;
   display: block;
-  margin-bottom: 5px;
-  font-weight: bold;
 }
 
+/* Inputs */
 .input-group input {
   width: 100%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-
-button {
-  width: 100%;
-  padding: 10px;
-  background: #1e3c72;
-  color: #fff;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
   border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
 }
 
-button:hover {
-  background: #16315c;
+.input-group input::placeholder {
+  color: #94a3b8;
 }
 
-.error {
-  color: red;
-  text-align: center;
-  margin-bottom: 10px;
+.input-group input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.4);
 }
 
+/* Password wrapper */
 .password-wrapper {
   position: relative;
 }
 
-.password-wrapper input {
-  width: 100%;
-  padding-right: 40px;
-}
-
 .password-wrapper i {
   position: absolute;
-  right: 12px;
+  right: 14px;
   top: 50%;
   transform: translateY(-50%);
+  font-size: 1rem;
+  color: #94a3b8;
   cursor: pointer;
-  color: #555;
+  transition: color 0.25s ease;
 }
 
 .password-wrapper i:hover {
-  color: #000;
+  color: #a5b4fc;
+}
+
+/* Button */
+button {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 35px rgba(99, 102, 241, 0.45);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35);
+}
+
+/* Error message */
+.error {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fecaca;
+  padding: 0.7rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+/* Animation */
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .login-container {
+    width: 92%;
+    padding: 2.2rem 1.8rem;
+  }
 }

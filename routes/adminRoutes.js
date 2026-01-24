@@ -5,4 +5,6 @@ const router = express.Router();
 
 router.get('/login',adminController.loginPage);
 
+router.get("/dashboard",adminController.dashboardPage);
+
 export default router;

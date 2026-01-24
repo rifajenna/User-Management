@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="/css/user/login.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="login-container">
+      <h2>User Login</h2>
+
+      <!--- Error message (optional from backend) --->
+      <!--- <% if (typeof message !== "undefined") { %>
+      <p class="error"><%= message %></p>
+      <% } %> --->
+
+      <form id="loginForm" method="POST" action="/user/login">
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" name="email" id="email" />
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <div class="password-wrapper">
+            <input type="password" name="password" id="password" required />
+            <i class="fa-solid fa-eye" id="togglePassword"></i>
+          </div>
+        </div>
+
+        <button type="submit">Login</button>
+      </form>
+    </div>
+
+    <script src="/js/user/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/admin/dashboard.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div>
+        <h3>Admin Dashboard</h3>
+        <p class="admin-info">Admin Name · admin@company.com</p>
+      </div>
+      <button class="logout-btn">Logout</button>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        <div class="add-user-wrapper">
+    <button class="add-user-btn">+ Add User</button>
+  </div>
+
+      <!-- ACTION BAR -->
+      <div class="actions">
+        <form class="search-form">
+          <input type="text" placeholder="Search users..." />
+
+          <button type="submit" class="search-btn">Search</button>
+
+          <button type="reset" class="clear-btn">Clear</button>
+        </form>
+
+      </div>
+
+      <!-- USER TABLE -->
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>John Doe</td>
+            <td>john@mail.com</td>
+            <td>
+              <span class="status active">Active</span>
+            </td>
+            <td class="actions-btns">
+              <button class="edit">Edit</button>
+              <button class="delete">Delete</button>
+              <button class="block">Block</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>Sarah Smith</td>
+            <td>sarah@mail.com</td>
+            <td>
+              <span class="status blocked">Blocked</span>
+            </td>
+            <td class="actions-btns">
+              <button class="edit">Edit</button>
+              <button class="delete">Delete</button>
+              <button class="block">Unblock</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>Alex Brown</td>
+            <td>alex@mail.com</td>
+            <td>
+              <span class="status active">Active</span>
+            </td>
+            <td class="actions-btns">
+              <button class="edit">Edit</button>
+              <button class="delete">Delete</button>
+              <button class="block">Block</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>
