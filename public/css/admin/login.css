@@ -125,12 +125,13 @@ button:active {
 
 /* Error message */
 .error {
+  display: none;
   background: rgba(239, 68, 68, 0.15);
   color: #fecaca;
   padding: 0.7rem;
   border-radius: 12px;
   font-size: 0.85rem;
-  text-align: center;
+  text-align: left;
   margin-bottom: 1rem;
   border: 1px solid rgba(239, 68, 68, 0.4);
 }

@@ -1,9 +1,72 @@
 import Admin from "../models/adminModel.js";
+import bcrypt from "bcrypt";
 
-export const loginPage = (req,res)=>{
-    res.render("admin/login");
-} 
+export const loginPage = (req, res) => {
+  res.render("admin/login");
+};
 
-export const dashboardPage = (req,res) => {
-    res.render("admin/dashboard");
-} 
+export const loginVerification = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    console.log(email, password);
+
+    if (!email) {
+      return res.status(401).json({
+        success: false,
+        message: "Email is required",
+      });
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid email address",
+      });
+    }
+
+    if (!password) {
+      return res.status(401).json({
+        success: false,
+        message: "Password is required",
+      });
+    }
+
+    const admin = await Admin.findOne({ email });
+
+    if (!admin) {
+      return res.status(401).json({
+        success: false,
+        message: "No admin found with this email",
+      });
+    }
+
+    const isMatch = await bcrypt.compare(password, admin.password);
+
+    if (!isMatch) {
+      return res.status(401).json({
+        success: false,
+        message: "Incorrect Password",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Logged in successfully",
+      redirect: "/admin/dashboard",
+    });
+  } catch (err) {
+    console.error("Error:", err);
+
+    res.status(500).json({
+      success: false,
+      message: "Internal server error. Please try again later.",
+    });
+  }
+};
+
+export const dashboardPage = (req, res) => {
+  res.render("admin/dashboard");
+};
