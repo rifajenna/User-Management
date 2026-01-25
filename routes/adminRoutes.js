@@ -1,13 +1,14 @@
 import express from "express";
 import * as adminController from "../controller/adminController.js";
+import * as adminMiddleware from "../middleware/adminMiddleware.js";
 
 const router = express.Router();
 
-router.get('/login',adminController.loginPage);
+router.get('/login',adminMiddleware.isLogged,adminController.loginPage);
 
-router.post('/login',adminController.loginVerification);
+router.post('/login',adminMiddleware.isLogged,adminController.loginVerification);
 
-router.get("/dashboard",adminController.dashboardPage);
+router.get("/dashboard",adminMiddleware.noAdmin,adminController.dashboardPage);
 
 
 

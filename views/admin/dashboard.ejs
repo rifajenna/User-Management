@@ -10,7 +10,7 @@
     <header class="header">
       <div>
         <h3>Admin Dashboard</h3>
-        <p class="admin-info">Admin Name · admin@company.com</p>
+        <p class="admin-info"><%= adminDetails.name %> · <%= adminDetails.email %></p>
       </div>
       <button class="logout-btn">Logout</button>
     </header>
@@ -45,11 +45,12 @@
         </thead>
 
         <tbody>
+          <% users.forEach((user)=>{ %>
           <tr>
-            <td>John Doe</td>
-            <td>john@mail.com</td>
+            <td> <%= user.name %></td>
+            <td><%= user.email %></td>
             <td>
-              <span class="status active">Active</span>
+              <span class="status"><%= user.is_blocked ? "Blocked" : "Active" %></span>
             </td>
             <td class="actions-btns">
               <button class="edit">Edit</button>
@@ -57,32 +58,7 @@
               <button class="block">Block</button>
             </td>
           </tr>
-
-          <tr>
-            <td>Sarah Smith</td>
-            <td>sarah@mail.com</td>
-            <td>
-              <span class="status blocked">Blocked</span>
-            </td>
-            <td class="actions-btns">
-              <button class="edit">Edit</button>
-              <button class="delete">Delete</button>
-              <button class="block">Unblock</button>
-            </td>
-          </tr>
-
-          <tr>
-            <td>Alex Brown</td>
-            <td>alex@mail.com</td>
-            <td>
-              <span class="status active">Active</span>
-            </td>
-            <td class="actions-btns">
-              <button class="edit">Edit</button>
-              <button class="delete">Delete</button>
-              <button class="block">Block</button>
-            </td>
-          </tr>
+        <% }) %>
         </tbody>
       </table>
     </main>

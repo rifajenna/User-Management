@@ -1,5 +1,6 @@
 import Admin from "../models/adminModel.js";
 import bcrypt from "bcrypt";
+import User from "../models/userModel.js";
 
 export const loginPage = (req, res) => {
   res.render("admin/login");
@@ -57,7 +58,6 @@ export const loginVerification = async (req, res) => {
       name: admin.name,
     };
 
-    console.log(req.session.admin);
     return res.status(200).json({
       success: true,
       message: "Logged in successfully",
@@ -73,6 +73,22 @@ export const loginVerification = async (req, res) => {
   }
 };
 
-export const dashboardPage = (req, res) => {
-  res.render("admin/dashboard");
+export const dashboardPage = async (req, res) => {
+  try {
+    const adminDetails = req.session.admin;
+
+    const users = await User.find().lean();
+
+    res.render("admin/dashboard", {
+      adminDetails,
+      users,
+    });
+  } catch (err) {
+    console.error("Error:", err);
+
+    res.status(500).json({
+      success: false,
+      message: "Internal server error. Please try again later.",
+    });
+  }
 };
