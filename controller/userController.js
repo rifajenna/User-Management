@@ -134,9 +134,17 @@ export const loginUser = async (req, res) => {
       });
     }
 
+    if (user.is_blocked) {
+      return res.status(403).json({
+        success: false,
+        message: "Your account has been blocked",
+      });
+    }
+
     req.session.user = {
       email,
       name: user.name,
+      id: user._id,
     };
 
     return res.status(200).json({

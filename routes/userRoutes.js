@@ -4,6 +4,8 @@ import * as userMiddleware from "../middleware/userMiddleware.js";
 
 const router = express.Router();  
 
+router.use(userMiddleware.checkBlockedUser);
+
 router.get("/login",userMiddleware.isLogged,userController.userlogin);
 
 router.post("/login",userMiddleware.isLogged,userController.loginUser);

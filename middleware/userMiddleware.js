@@ -1,3 +1,4 @@
+import User from "../models/userModel.js";
 export const isLogged = (req, res, next) => {
   if (req.session.user) {
     return res.redirect("/user/home");
@@ -10,4 +11,28 @@ export const noUser = (req, res, next) => {
     return res.redirect("/user/login");
   }
   next();
+};
+
+export const checkBlockedUser = async (req, res, next) => {
+  try {
+    if (!req.session.user?.id) return next();
+
+    
+    const user = await User.findById(req.session.user.id)
+      .select("is_blocked");
+
+
+    if (!user || user.is_blocked) {
+      return req.session.destroy(() => {
+        res.redirect("/user/login");
+      });
+    }
+
+
+    next();
+
+  } catch (error) {
+    console.error("checkBlockedUser error:", error);
+    res.status(500).send("Server Error");
+  }
 };

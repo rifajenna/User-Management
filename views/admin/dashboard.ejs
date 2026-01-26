@@ -50,7 +50,7 @@
 
         <tbody>
           <% users.forEach((user)=>{ %>
-          <tr>
+          <tr class="userList"  data-id="<%= user._id %>" data-action=" <%= user.is_blocked?'unblock':'block' %> ">
             <td> <%= user.name %></td>
             <td><%= user.email %></td>
             <td>
@@ -59,12 +59,28 @@
             <td class="actions-btns">
               <button class="edit">Edit</button>
               <button class="delete">Delete</button>
-              <button class="block">Block</button>
+              <button class="block"><%= user.is_blocked ? "Unblock" : "Block" %></button>
             </td>
           </tr>
         <% }) %>
         </tbody>
       </table>
     </main>
+    <!-- Confirmation Modal -->
+<div id="confirmModal" class="modal">
+  <div class="modal-content">
+    <h3 id="modalTitle">Confirm Action</h3>
+    <p id="modalMessage">Are you sure?</p>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-confirm" id="confirmBtn">Confirm</button>
+    </div>
+  </div>
+</div>
   </body>
+
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+<script src="/js/admin/dashboard.js"></script>
+
 </html>

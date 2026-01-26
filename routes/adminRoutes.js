@@ -10,7 +10,10 @@ router.post('/login',adminMiddleware.isLogged,adminController.loginVerification)
 
 router.get("/dashboard",adminMiddleware.noAdmin,adminController.dashboardPage);
 
+router.patch("/user/:action/:id",adminMiddleware.noAdmin,adminController.submitAction);
+
 router.post("/logout",adminMiddleware.noAdmin,adminController.adminLogout);
+
 
 
 

@@ -102,3 +102,55 @@ export const adminLogout = (req, res) => {
     res.redirect("/admin/login");
   });
 };
+
+export const submitAction = async (req, res) => {
+  try {
+    const action = req.params.action;
+    const id = req.params.id;
+
+    if (!action || !id) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid request",
+      });
+    }
+
+    const user = await User.findById(id);
+
+    if (action === "block") {
+      user.is_blocked = true;
+      user.save();
+      return res.status(200).json({
+        success: true,
+        message: "User blocked successfully",
+        action,
+      });
+    }
+
+    if (action === "unblock") {
+      user.is_blocked = false;
+      user.save();
+      return res.status(200).json({
+        success: true,
+        message: "User unblocked successfully",
+        action,
+      });
+    }
+
+    if (action === "remove") {
+      await User.findByIdAndDelete(id);
+      return res.status(200).json({
+        success: true,
+        message: "User removed successfully",
+        action,
+      });
+    }
+  } catch (err) {
+    console.error("Error:", err);
+
+    res.status(500).json({
+      success: false,
+      message: "Internal server error. Please try again later.",
+    });
+  }
+};
