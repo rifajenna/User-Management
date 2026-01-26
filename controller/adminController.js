@@ -10,8 +10,6 @@ export const loginVerification = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    console.log(email, password);
-
     if (!email) {
       return res.status(401).json({
         success: false,
@@ -77,7 +75,7 @@ export const dashboardPage = async (req, res) => {
   try {
     const adminDetails = req.session.admin;
 
-    const users = await User.find().lean();
+    const users = await User.find().sort({ createdAt: -1 }).lean();
 
     res.render("admin/dashboard", {
       adminDetails,
@@ -91,4 +89,16 @@ export const dashboardPage = async (req, res) => {
       message: "Internal server error. Please try again later.",
     });
   }
+};
+
+export const adminLogout = (req, res) => {
+  req.session.destroy((err) => {
+    if (err) {
+      console.error(err);
+      return res.redirect("/admin/dashboard");
+    }
+
+    res.clearCookie("admin.sid", { path: "/admin" });
+    res.redirect("/admin/login");
+  });
 };

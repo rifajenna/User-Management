@@ -106,6 +106,7 @@ button:active {
 
 /* Error message (if used later) */
 .error {
+  display: none;
   background: #ffe5e5;
   color: #c0392b;
   padding: 0.6rem;

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Home</title>
+  <link rel="stylesheet" href="/css/user/home.css">
+</head>
+<body>
+
+  <div class="home-container">
+    <h1>
+      Welcome, <%= user.name %> 👋
+    </h1>
+    
+    <p>Email: <%= user.email %></p>
+
+    <form action="/user/logout" method="POST">
+      <button class="logout-btn" type="submit">Logout</button>
+    </form>
+  </div>
+
+</body>
+</html>

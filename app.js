@@ -5,8 +5,8 @@ import express from "express";
 import path from "path";
 import connectDB from "./config/db.js";
 import { fileURLToPath } from "url";
-import userRoutes from "./routes/userRoutes.js";
 import adminApp from "./app/adminApp.js"; 
+import userApp from "./app/userApp.js";
 
 const app = express();
 connectDB();
@@ -25,7 +25,7 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use('/admin',adminApp);
 
-app.use("/user",userRoutes);
+app.use("/user",userApp);
 
 const PORT = process.env.PORT;
  

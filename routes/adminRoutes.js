@@ -10,7 +10,7 @@ router.post('/login',adminMiddleware.isLogged,adminController.loginVerification)
 
 router.get("/dashboard",adminMiddleware.noAdmin,adminController.dashboardPage);
 
-
+router.post("/logout",adminMiddleware.noAdmin,adminController.adminLogout);
 
 
 

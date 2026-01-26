@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>User SignUp</title>
+    <link rel="stylesheet" href="/css/user/signup.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="login-container">
+      <h2>User SignUp</h2>
+
+     <p class="error" id="error"> Email is required </p>
+
+
+      <div id="loginForm">
+        <div class="input-group">
+          <label>Name</label>
+          <input type="text" name="name" id="name" />
+        </div>
+
+        <div class="input-group">
+          <label>Email</label>
+          <input type="text" name="email" id="email" />
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <div class="password-wrapper">
+            <input type="password" name="password" id="password"/>
+            <i class="fa-solid fa-eye" id="togglePassword"></i>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <div class="password-wrapper">
+            <input type="password" name="confirmPassword" id="confirmPassword"/>
+            <i class="fa-solid fa-eye" id="toggleConfirmPassword"></i>
+          </div>
+        </div>
+
+        <button type="button" onclick="submitForm()">Submit</button>
+    </div>
+    </div>
+
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="/js/user/signup.js"></script>
+  </body>
+</html>
+
