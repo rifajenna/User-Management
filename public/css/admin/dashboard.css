@@ -242,6 +242,7 @@ tbody tr {
 
 /* Animation */
 @keyframes fadeIn {
+  
   from {
     transform: scale(0.8);
     opacity: 0;
@@ -250,4 +251,5 @@ tbody tr {
     transform: scale(1);
     opacity: 1;
   }
+
 }
